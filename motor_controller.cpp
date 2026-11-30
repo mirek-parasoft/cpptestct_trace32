@@ -33,7 +33,7 @@ int computeControl(int sensor, int divisor)
 {
     int value = 0;
     if (sensor > SENSOR_HIGH_THRESHOLD) {
-        value = sensor / divisor;
+        value = (divisor != 0) ? sensor / divisor : DEFAULT_VALUE;
     } else if (sensor > SENSOR_LOW_THRESHOLD) {
         value = sensor * MULTIPLIER;
     } else {
