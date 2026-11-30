@@ -44,6 +44,26 @@ TEST(BasicTests, SetMotorSpeedZero) {
   EXPECT_EQ(processCommand("SET", "0"), 0);
 }
 
+TEST(BasicTests, SetMotorSpeedParsesDecimalValue) {
+  const uint16_t originalSpeed = MOTOR_SPEED;
+  EXPECT_EQ(processCommand("SET", "250"), 250);
+  EXPECT_EQ(MOTOR_SPEED, 250);
+  MOTOR_SPEED = originalSpeed;
+}
+
+TEST(BasicTests, SetMotorSpeedRejectsInvalidValues) {
+  const uint16_t originalSpeed = MOTOR_SPEED;
+  MOTOR_SPEED = 123;
+  EXPECT_EQ(processCommand("SET", ""), -1);
+  EXPECT_EQ(processCommand("SET", "invalid"), -1);
+  EXPECT_EQ(processCommand("SET", "12x"), -1);
+  EXPECT_EQ(processCommand("SET", "2147483648"), -1);
+  EXPECT_EQ(processCommand("SET", "-2147483649"), -1);
+  EXPECT_EQ(processCommand("SET", "999999999999999999999999"), -1);
+  EXPECT_EQ(MOTOR_SPEED, 123);
+  MOTOR_SPEED = originalSpeed;
+}
+
 TEST(BasicTests, canStartMotor) {
   RecordProperty("cpptest_filename", __FILE__);
   RecordProperty("req", "REQ-123-POSITIVE");
