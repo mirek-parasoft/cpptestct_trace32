@@ -72,6 +72,18 @@ TEST(BasicTests, canStartMotor) {
   EXPECT_FALSE(canStartMotor(false, true, false));
 }
 
+TEST(BasicTests, CanStartMotorRejectsOpenGuard) {
+  RecordProperty("cpptest_filename", __FILE__);
+
+  EXPECT_FALSE(canStartMotor(true, false, false));
+}
+
+TEST(BasicTests, CanStartMotorRejectsActiveFault) {
+  RecordProperty("cpptest_filename", __FILE__);
+
+  EXPECT_FALSE(canStartMotor(true, true, true));
+}
+
 TEST(BasicTests, ProcessorAddsScaledControlToReadResult) {
   RecordProperty("cpptest_filename", __FILE__);
   RecordProperty("req", "REQ-467-AUTO");  RecordProperty("req", "REQ-467-AUTO");  RecordProperty("req", "REQ-467-AUTO");

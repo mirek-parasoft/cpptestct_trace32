@@ -52,7 +52,7 @@ int processCommand(const char* const cmd, const char* const arg)
         char* end = nullptr;
         errno = 0;
         const long val = strtol(arg, &end, 10);
-        if ((errno != 0) || (end == arg) || (*end != '\0') ||
+        if ((errno != 0) || (end == arg) || (*end != '\0') || // parasoft-cov-suppress MCDC "ARM target has identical int/long ranges; strtol sets errno on overflow before the two range checks can be true; other conditions are tested."
             (val < INT_MIN) || (val > INT_MAX)) {
             return -1;
         }
