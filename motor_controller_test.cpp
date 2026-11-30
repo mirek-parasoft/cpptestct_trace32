@@ -47,3 +47,32 @@ TEST(BasicTests, canStartMotor) {
   EXPECT_TRUE(canStartMotor(true, true, false));
   EXPECT_FALSE(canStartMotor(false, true, false));
 }
+
+TEST(BasicTests, ProcessorReadAddsSensorValueAndControl) {
+  RecordProperty("cpptest_filename", __FILE__);
+
+  const uint16_t previousSensor = SENSOR_DATA;
+  SENSOR_DATA = 200;
+  const int result = processor("READ", "");
+  SENSOR_DATA = previousSensor;
+
+  EXPECT_EQ(result, 800);
+}
+
+TEST(BasicTests, ProcessorUnknownCommandUsesDefaultControl) {
+  RecordProperty("cpptest_filename", __FILE__);
+
+  const uint16_t previousSensor = SENSOR_DATA;
+  SENSOR_DATA = 50;
+  const int result = processor("UNKNOWN", "");
+  SENSOR_DATA = previousSensor;
+
+  EXPECT_EQ(result, 9);
+}
+
+TEST(BasicTests, ComputeStartupSpeedUsesPresetOnlyWhenEnabled) {
+  RecordProperty("cpptest_filename", __FILE__);
+
+  EXPECT_EQ(computeStartupSpeed(true, 250), 250);
+  EXPECT_EQ(computeStartupSpeed(false, 250), 0);
+}

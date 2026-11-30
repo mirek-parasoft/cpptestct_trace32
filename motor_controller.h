@@ -19,6 +19,7 @@ bool canStartMotor(bool startRequested, bool guardClosed, bool faultActive);
 int computeControl(const int sensor, const int divisor);
 int processCommand(const char* const cmd, const char* const arg);
 int processor(const char* const cmd, const char* const arg);
+// Returns the preset speed when enabled, or zero otherwise.
 uint16_t computeStartupSpeed(bool usePreset, uint16_t presetSpeed);
 
 #endif // GOO_H
