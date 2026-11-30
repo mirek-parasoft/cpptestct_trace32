@@ -1,7 +1,12 @@
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <climits>
 #include "motor_controller.h"
 #include "comm-plugin/cpptest_gtest_xml_listener.h"
+
+// Validate the target assumption behind the processCommand coverage suppressions.
+static_assert(LONG_MIN == INT_MIN && LONG_MAX == INT_MAX,
+              "Revisit processCommand range-check coverage on wider-long targets");
 
 int main(int argc, char** const argv) {
   ::testing::InitGoogleTest(&argc, argv);
@@ -65,6 +70,18 @@ TEST(BasicTests, canStartMotor) {
 
   EXPECT_TRUE(canStartMotor(true, true, false));
   EXPECT_FALSE(canStartMotor(false, true, false));
+}
+
+TEST(BasicTests, StartRequestedWithOpenGuardIsRejected) {
+  RecordProperty("cpptest_filename", __FILE__);
+
+  EXPECT_FALSE(canStartMotor(true, false, false));
+}
+
+TEST(BasicTests, StartRequestedWithActiveFaultIsRejected) {
+  RecordProperty("cpptest_filename", __FILE__);
+
+  EXPECT_FALSE(canStartMotor(true, true, true));
 }
 
 TEST(BasicTests, ProcessorReadAddsSensorValueAndControl) {

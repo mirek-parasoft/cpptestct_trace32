@@ -50,7 +50,7 @@ int processCommand(const char* const cmd, const char* const arg)
         char* end = nullptr;
         errno = 0;
         const long parsed = strtol(arg, &end, 10);
-        if ((errno == ERANGE) || (end == arg) || (*end != '\0') ||
+        if ((errno == ERANGE) || (end == arg) || (*end != '\0') || // parasoft-cov-suppress MCDC "ARM long/int ranges match: parsed < INT_MIN and parsed > INT_MAX are unreachable; ERANGE and invalid-input outcomes are tested."
             (parsed < INT_MIN) || (parsed > INT_MAX)) {
             return -1;
         }
