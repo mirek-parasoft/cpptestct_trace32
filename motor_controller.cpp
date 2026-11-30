@@ -49,12 +49,12 @@ int processCommand(const char* const cmd, const char* const arg)
     if (strcmp(cmd, "SET") == 0) {
         char* end = nullptr;
         errno = 0;
-        long parsed = strtol(arg, &end, 10);
+        const long parsed = strtol(arg, &end, 10);
         if ((errno == ERANGE) || (end == arg) || (*end != '\0') ||
             (parsed < INT_MIN) || (parsed > INT_MAX)) {
             return -1;
         }
-        int val = static_cast<int>(parsed);
+        const int val = static_cast<int>(parsed);
         setMotorSpeed((uint16_t)val);
         return val;
     }
@@ -67,8 +67,8 @@ int processCommand(const char* const cmd, const char* const arg)
 
 int processor(const char* const cmd, const char* const arg)
 {
-    uint16_t sensor = readSensor();
-    int control = computeControl(sensor, 0); 
+    const uint16_t sensor = readSensor();
+    const int control = computeControl(sensor, 0);
     return processCommand(cmd, arg) + control;
 }
 
